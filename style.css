@@ -56,9 +56,6 @@ body {
   font: 400 18px/1.6 'Hedvig Letters Sans', 'Helvetica Neue', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-[hidden] {
-  display: none !important;
-}
 * {
   box-sizing: border-box;
 }
@@ -214,6 +211,16 @@ button {
   object-fit: cover;
   border-bottom: 1px solid var(--strek);
 }
+.par {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.par img {
+  aspect-ratio: 8/10;
+}
+.par a + a img {
+  border-left: 1px solid var(--strek);
+}
 .to {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -272,20 +279,6 @@ a.ut:hover {
   font-size: 20px;
   letter-spacing: 0;
 }
-.fjes {
-  padding: 8px 4px;
-  border: 0;
-  cursor: text !important;
-  white-space: nowrap;
-}
-.egg {
-  margin-top: 32px;
-}
-.egg button {
-  padding: 10px 22px;
-  border: 1px solid var(--strek);
-  border-radius: 99px;
-}
 @media (max-width: 700px) {
   .hode {
     padding: 52px 0 64px;
@@ -326,6 +319,9 @@ a.ut:hover {
   }
 }
 @media (max-width: 370px) {
+  .rad h3 {
+    font-size: 26px;
+  }
   .styr {
     gap: 6px;
   }
