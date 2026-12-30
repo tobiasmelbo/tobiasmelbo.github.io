@@ -235,7 +235,7 @@ button {
   margin: 0;
   padding: 32px 36px 38px;
 }
-.rad .tekst {
+.to .tekst {
   grid-column: 2;
   grid-row: 1/3;
 }
@@ -245,7 +245,7 @@ button {
 .rad h3 {
   font-size: clamp(30px, 3.3vw, 40px);
 }
-.rad .lenke {
+.to .lenke {
   grid-column: 1;
   grid-row: 2;
   margin: 0;
@@ -261,6 +261,7 @@ a.ut:hover {
   padding: 120px 0;
 }
 .om .to {
+  grid-template-rows: auto 1fr;
   margin: 0;
 }
 .om .tekst {
@@ -300,11 +301,14 @@ a.ut:hover {
     grid-template-columns: minmax(0, 1fr);
     margin-top: 24px;
   }
+  .om .to {
+    grid-template-rows: none;
+  }
   .rad .to {
     grid-template-rows: none;
     padding: 22px 20px 26px;
   }
-  .rad .tekst, .rad .lenke {
+  .to .tekst, .to .lenke {
     grid-column: 1;
     grid-row: auto;
   }
