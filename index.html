@@ -1,38 +1,127 @@
 <!DOCTYPE html>
+<html lang="nb">
 <head>
-    <title>Hei! 👋</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="jquery-3.7.1.min.js"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tobias Melbø</title>
+<meta name="description" content="Realfagslektor. Utvikler av spill og verktøy for læring.">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="fonts/hedvig-letters-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+// Settes før siden tegnes, så den ikke blinker i feil modus.
+try { const m = localStorage.getItem('forside-modus'); if (m) document.documentElement.dataset.modus = m; } catch {}
+</script>
+<script src="script.js" defer></script>
 </head>
 <body>
-    <button class="toggle-button" id="toggle-button" title="Lys/mørk modus">◐</button>
-    
-    <a class="section" href="https://tobiasmelbo.github.io/onlinebok/">
-        <h1>Nettboken 🐍</h1>
-        <p>Nettboken handler om programmering i Python.</p>
-    </a>
-    <a class="section" href="https://tobiasmelbo.github.io/flashcards/">
-        <h1>Flashcards 🧠</h1>
-        <p>En enkel løsning for flashcards.</p>
-    </a>
-    <a class="section" href="https://tobiasmelbo.github.io/grunnstofftreneren/">
-        <h1>Grunnstofftreneren ⚗️</h1>
-        <p>Grunnstofftreneren er et spill som lar deg trene på grunnstoffenes navn og kjemiske symboler.</p>
-    </a>
-    <a class="section" href="https://www.youtube.com/channel/UC6ZrdyuCqLucSAd7ZFXqU-w">
-        <h1>YouTube 🔗</h1>
-        <p>Jeg har startet en YouTube-kanal for å lage videoer om programmering og matematikk.</p>
-    </a>
-    <a class="section" href="https://tobiasmelbo.github.io/om_meg/">
-        <h1>Om meg 🤓</h1>
-        <p>På denne siden står det litt om meg og mine ferdigheter. Et forsøk på en slags CV?</p>
-    </a>
-
-    <footer>
-        <p>Laget av Tobias Melbø. Kontakt meg på <a href="mailto:melbotobias@gmail.com">melbotobias@gmail.com💌</a></p>
-    </footer>
-    <script src="script.js"></script>
-
+<header class="inn">
+<div class="topp"><button type="button" class="tema" id="tema" aria-label="Bytt mellom lys og mørk modus" title="Bytt mellom lys og mørk modus"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"></path></svg></button></div>
+<div class="hode">
+<h1>Tobias Melbø</h1>
+<p>Realfagslektor. Utvikler av spill og verktøy for læring.</p>
+<nav aria-label="På siden"><a href="#prosjekter">Prosjekter</a><a href="#om">Om meg</a><a href="#kontakt">Kontakt</a></nav>
+</div>
+</header>
+<main>
+<section id="prosjekter" class="felt">
+<div class="inn">
+<div class="styr">
+<h2>Prosjekter</h2>
+<span id="teller" aria-live="polite">1 av 6</span>
+<button type="button" id="forrige" disabled aria-label="Forrige prosjekt"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"></path></svg></button>
+<button type="button" id="neste" aria-label="Neste prosjekt"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
+</div>
+<div class="boks">
+<div class="rad" id="rad" tabindex="0" role="region" aria-label="Prosjekter, bla sidelengs">
+<article>
+<a class="b" href="https://kubium.no"><img src="img/kubium.webp" alt="Skjermklipp fra Kubium: en svevende øy med et tre, en dam og gressblokker" width="1600" height="1000"></a>
+<div class="to">
+<h3>Kubium</h3>
+<div class="tekst">
+<p>Vinn klosser i korte læringsspill, og bygg din egen verden i 3D.</p>
+<p>Jeg har ledet utviklingen. KI har spilt en stor rolle i koding, modellering og lyddesign.</p>
+</div>
+<p class="lenke"><a class="ut" href="https://kubium.no">Spill på kubium.no</a></p>
+</div>
+</article>
+<article>
+<a class="b" href="https://xn--lrpython-j0a.no"><img src="img/laerpython.webp" alt="Skjermklipp fra LærPython: en oppgave om summen av toerpotenser, med kodefelt under" width="1600" height="1000"></a>
+<div class="to">
+<h3>LærPython</h3>
+<div class="tekst">
+<p>Læringsapp for Python, laget for skoleklasser. Oppgavene rettes automatisk.</p>
+<p>Innholdet er i hovedsak skrevet av meg. KI har spilt en stor rolle i utforming og koding.</p>
+<p>Startet som <a href="https://tobiasmelbo.github.io/onlinebok/">Nettboken</a>, som er skrevet uten KI, med unntak av noen datafiler.</p>
+</div>
+<p class="lenke"><a class="ut" href="https://xn--lrpython-j0a.no">Lær på lærpython.no</a></p>
+</div>
+</article>
+<article>
+<a class="b" href="https://tobiasmelbo.github.io/Griblo/"><img src="img/griblo.webp" alt="Skjermklipp fra Griblos Greed: Python-kode til venstre, en labyrint og Griblo i lilla trollmannshatt til høyre" width="1600" height="1000"></a>
+<div class="to">
+<h3>Griblo’s Greed</h3>
+<div class="tekst">
+<p>Styr en grådig goblin med ekte Python, og lær objektorientert programmering.</p>
+<p>Jeg har ledet utviklingen. KI har spilt en stor rolle i koding og innhold, og Google Gemini har laget bildene.</p>
+</div>
+<p class="lenke"><a class="ut" href="https://tobiasmelbo.github.io/Griblo/">Spill alle 30 nivåene</a></p>
+</div>
+</article>
+<article>
+<a class="b" href="https://tobiasmelbo.github.io/grunnstofftreneren/"><img src="img/grunnstofftreneren.webp" alt="Skjermklipp fra Grunnstofftreneren: grunnstoff nummer 14, Si, med en strek å skrive navnet på" width="1600" height="1000"></a>
+<div class="to">
+<h3>Grunnstofftreneren</h3>
+<div class="tekst">
+<p>Tren på navnene og symbolene til grunnstoffene.</p>
+<p>Skrevet helt av meg, uten KI.</p>
+</div>
+<p class="lenke"><a class="ut" href="https://tobiasmelbo.github.io/grunnstofftreneren/">Tren på grunnstoffene</a></p>
+</div>
+</article>
+<article>
+<a class="b" href="https://tobiasmelbo.github.io/flashcards/"><img src="img/flashcards.webp" alt="Skjermklipp fra Flashcards: en liste med kortsett, blant annet Bærekraft og Karbonkjemi" width="1600" height="1000"></a>
+<div class="to">
+<h3>Flashcards</h3>
+<div class="tekst">
+<p>16 kortsett i naturfag, uten innlogging.</p>
+<p>Innholdet er skrevet av meg. Siden er utviklet av KI.</p>
+</div>
+<p class="lenke"><a class="ut" href="https://tobiasmelbo.github.io/flashcards/">Velg et kortsett</a></p>
+</div>
+</article>
+<article>
+<a class="b" href="https://youtu.be/Tha_cPxK3xg"><img src="img/python-video.webp" alt="Videobilde: Lær deg Python på én time" width="1152" height="720"></a>
+<div class="to">
+<h3>Lær deg Python på én time!</h3>
+<div class="tekst">
+<p>Grunnleggende Python på YouTube.</p>
+</div>
+<p class="lenke"><a class="ut" href="https://youtu.be/Tha_cPxK3xg">Se videoen</a></p>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+<section id="om" class="inn om">
+<div class="to">
+<h2>Om meg</h2>
+<div class="tekst">
+<p>Hei! Jeg heter Tobias. Jeg er 28 år og lektor med master i matematikkdidaktikk fra UiO. Jeg har fysikk som sekundærfag og et årsstudium i informatikk som snart har blitt til en bachelor.</p>
+<p>Jeg har over seks år med erfaring som lærer på videregående i fag som matematikk, naturfag og informasjonsteknologi. På fritiden er jeg en ivrig gamer, utvikler og koder.</p>
+<p>Jeg utvikler mye med KI, men elsker fortsatt å skrive kode for hånd. Noen løser sudoku eller kryssord, jeg løser <a href="https://adventofcode.com/">Advent of Code</a>, <a href="https://leetcode.com/">LeetCode</a> eller <a href="https://projecteuler.net/">Project Euler</a>. Jeg skriver også flytende LaTeX.</p>
+</div>
+</div>
+</section>
+</main>
+<footer id="kontakt" class="inn fot">
+<p>Vet du om noe kult jeg kan hjelpe med?<br>Ta kontakt <button type="button" class="fjes" id="fjes" aria-label="Et lite fjes" aria-expanded="false" aria-controls="egg">(◔◡◔)</button></p>
+<a class="mail" href="mailto:melbotobias@gmail.com">melbotobias@gmail.com</a>
+<div id="egg" class="egg" hidden>
+<p id="egg-tekst" aria-live="polite"></p>
+<button type="button" id="et-til">Et til</button>
+</div>
+</footer>
 </body>
+</html>
