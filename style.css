@@ -245,6 +245,11 @@ button {
 .rad h3 {
   font-size: clamp(30px, 3.3vw, 40px);
 }
+.type {
+  margin: 6px 0 0;
+  color: var(--dus);
+  font-style: italic;
+}
 .to .lenke {
   grid-column: 1;
   grid-row: 2;
